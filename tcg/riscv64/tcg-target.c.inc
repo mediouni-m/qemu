@@ -2824,6 +2824,10 @@ static void tcg_out_opc_vv_vi_logical(TCGContext *s, TCGType type,
     }
 }
 
+static const TCGOutOpGotoJC outop_goto_jc = {
+    .base.static_constraint = C_NotImplemented,
+};
+
 static void tcg_out_vec_op(TCGContext *s, TCGOpcode opc,
                            unsigned vecl, unsigned vece,
                            const TCGArg args[TCG_MAX_OP_ARGS],
