@@ -2716,6 +2716,16 @@ void HELPER(v7m_msr)(CPUARMState *env, uint32_t maskreg, uint32_t val)
             }
             return;
         }
+        case 0xA0:
+            /* PAC_KEY_P_0_NS */
+        case 0xA1:
+        case 0xA2:
+        case 0xA3:
+        case 0xA4:
+        case 0xA5:
+        case 0xA6:
+        case 0xA7:
+
         default:
             break;
         }
@@ -2822,6 +2832,16 @@ void HELPER(v7m_msr)(CPUARMState *env, uint32_t maskreg, uint32_t val)
             env->v7m.control[env->v7m.secure] |= val & enable_mask;
         }
         break;
+    case 0x20:
+        /* PAC_KEY_P_0 */
+    case 0x21:
+    case 0x22:
+    case 0x23:
+    case 0x24:
+    case 0x25:
+    case 0x26:
+    case 0x27:
+
     default:
     bad_reg:
         qemu_log_mask(LOG_GUEST_ERROR, "Attempt to write unknown special"
